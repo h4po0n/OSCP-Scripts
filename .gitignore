@@ -1,0 +1,33 @@
+# ─── Operator secrets — never commit ──────────────────────────────────────────
+initial-enum/enum.conf
+*.ccache
+*krb5.conf.adenum.bak
+*.adenum.bak
+
+# ─── initial-enum: per-target recon output ────────────────────────────────────
+initial-enum/recon/
+# Defensive: catches an IP-named output dir even if -o points somewhere unusual
+# (e.g. the repo root itself) instead of the default ./recon/<IP>/.
+[0-9]*.[0-9]*.[0-9]*.[0-9]*/
+
+# ─── linux-privesc: tee'd run output ───────────────────────────────────────────
+linux-privesc/Linux_Privesc_check_output.txt
+
+# ─── windows-privesc: report + transcript ─────────────────────────────────────
+windows-privesc/windows_privesc_unified_report*.txt
+windows-privesc/*.log
+
+# ─── ad-enum: per-run output + its own cleanup/report files ───────────────────
+ad-enum/ad_enum_*/
+ad-enum/windows_credhunt_report.txt
+
+# ─── windows-credhunt: report + inventory CSV ──────────────────────────────────
+windows-credhunt/windows_credhunt_report.txt
+windows-credhunt/file_inventory.csv
+
+# ─── Editors / OS cruft ─────────────────────────────────────────────────────────
+.DS_Store
+*.swp
+*.swo
+__pycache__/
+*.pyc

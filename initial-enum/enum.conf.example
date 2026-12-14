@@ -1,0 +1,28 @@
+# enum.conf.example — template for local operator settings.
+#
+# Copy this file to enum.conf and fill in your own values:
+#     cp enum.conf.example enum.conf
+#
+# enum.conf is gitignored so your secrets are never committed or shared.
+# enum.sh sources it automatically (resolved next to the script).
+
+# wpscan API token — get one free at https://wpscan.com/profile
+# Without it, wpscan still runs but reports no known vulnerabilities.
+WPSCAN_API_TOKEN=""
+
+# wpscan --max-threads. Blank → 20 (wpscan's own default is only 5, which makes
+# plugin/theme enumeration slow). Raise to go faster / hit the target harder;
+# lower to ~10 for a flaky box that errors under load.
+WPSCAN_THREADS=""
+
+# kerbrute userenum username list. Leave unset to use the script's curated default
+# (a small AD-sized list such as SecLists Usernames/Names/names.txt). NEVER point
+# this at the xato 10-million dump: kerbrute sends one AS-REQ per name, so a huge
+# list is hours of traffic against the DC and has crashed a target outright.
+# KERB_USERLIST="/usr/share/seclists/Usernames/Names/names.txt"
+
+# Hard ceiling (line count) on the kerbrute username list. The kerbrute block
+# REFUSES to run against a list larger than this, as a backstop against a giant
+# list slipping back in. Default 100000 (names.txt is ~10k; blocks the 10M dumps).
+# Only raise this if you genuinely want a long, loud run.
+# KERB_MAX_USERS=100000

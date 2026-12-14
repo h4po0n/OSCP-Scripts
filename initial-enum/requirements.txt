@@ -1,0 +1,21 @@
+# enum.sh — Python-based tool dependencies
+#
+# NOTE: most of enum.sh's tools are NOT Python (nmap, gobuster, ffuf, nikto,
+# smbclient, kerbrute, ...). Those are installed by ./install-tools.sh via apt.
+# This file lists ONLY the pip/pipx-installable Python tools, for non-Kali hosts
+# or if you prefer managing them with pipx. On Kali, prefer the apt packages
+# (netexec, impacket-scripts, enum4linux-ng) that install-tools.sh pulls in.
+#
+# Recommended (isolated, gives you the CLI entrypoints on PATH):
+#     pipx install netexec
+#     pipx install impacket
+#     pipx install git-dumper
+#     pipx install enum4linux-ng
+#
+# Or into a virtualenv:
+#     python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+
+netexec
+impacket
+git-dumper
+enum4linux-ng
